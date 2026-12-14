@@ -1,0 +1,6 @@
+// Cole aqui os dados do seu projeto Supabase (Project Settings → API).
+// Use só a chave "anon public" / "publishable". NUNCA a service_role / secret.
+window.ASTROL_CONFIG = {
+  supabaseUrl: '',
+  supabaseKey: ''
+};

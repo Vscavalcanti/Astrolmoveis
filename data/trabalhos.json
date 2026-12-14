@@ -1,0 +1,589 @@
+{
+ "categorias": {
+  "Sofás": [
+   "Retráteis",
+   "Orgânicos",
+   "Com capitonê",
+   "Sem capitonê"
+  ],
+  "Conjuntos": [],
+  "Poltronas": [
+   "Poltronas do papai",
+   "Reclináveis",
+   "Poltronas",
+   "Cadeiras"
+  ],
+  "Cabeceiras": [],
+  "Puffs": [],
+  "Promoções": []
+ },
+ "trabalhos": [
+  {
+   "titulo": "Sofá capitonê em veludo verde",
+   "descricao": "Braços arredondados e encosto com botões.",
+   "categoria": "Sofás",
+   "sub": "Com capitonê",
+   "ordem": 0,
+   "fotos": [
+    {
+     "url": "img/sofa-verde.jpg",
+     "tipo": "normal"
+    },
+    {
+     "url": "img/g/sofa-verde-2.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Sofá azul-marinho capitonê",
+   "descricao": "Veludo escuro com assento e encosto em botões.",
+   "categoria": "Sofás",
+   "sub": "Com capitonê",
+   "ordem": 1,
+   "fotos": [
+    {
+     "url": "img/sofa-marinho.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Sofá em veludo azul",
+   "descricao": "Costuras verticais no assento e no encosto.",
+   "categoria": "Sofás",
+   "sub": "Sem capitonê",
+   "ordem": 2,
+   "fotos": [
+    {
+     "url": "img/sofa-azul.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Sofá bege de dois módulos",
+   "descricao": "Linho com encosto de botões.",
+   "categoria": "Sofás",
+   "sub": "Com capitonê",
+   "ordem": 3,
+   "fotos": [
+    {
+     "url": "img/sofa-bege.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Sofá cinza de almofadas soltas",
+   "descricao": "Linho cinza, linhas retas.",
+   "categoria": "Sofás",
+   "sub": "Sem capitonê",
+   "ordem": 4,
+   "fotos": [
+    {
+     "url": "img/sofa-cinza.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Sofá clássico com madeira",
+   "descricao": "Encosto em gomos e filete de madeira.",
+   "categoria": "Sofás",
+   "sub": "Sem capitonê",
+   "ordem": 5,
+   "fotos": [
+    {
+     "url": "img/classico.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Sofá-cama em veludo verde",
+   "descricao": "Fechado e aberto, pronto para a entrega.",
+   "categoria": "Sofás",
+   "sub": "Sem capitonê",
+   "ordem": 6,
+   "fotos": [
+    {
+     "url": "img/sofa-oficina.jpg",
+     "tipo": "normal"
+    },
+    {
+     "url": "img/cama-fechado.jpg",
+     "tipo": "fechado"
+    },
+    {
+     "url": "img/cama-aberto.jpg",
+     "tipo": "aberto"
+    },
+    {
+     "url": "img/hero.jpg",
+     "tipo": "normal"
+    },
+    {
+     "url": "img/lateral.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Sofá off-white de braço largo",
+   "descricao": "Almofadas soltas e pés de madeira.",
+   "categoria": "Sofás",
+   "sub": "Sem capitonê",
+   "ordem": 7,
+   "fotos": [
+    {
+     "url": "img/g/branco-1.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Retrátil bege",
+   "descricao": "Assento e braços acolchoados com botões.",
+   "categoria": "Sofás",
+   "sub": "Retráteis",
+   "ordem": 8,
+   "fotos": [
+    {
+     "url": "img/retratil-bege.jpg",
+     "tipo": "normal"
+    },
+    {
+     "url": "img/g/retratil-bege-2.jpg",
+     "tipo": "normal"
+    },
+    {
+     "url": "img/g/retratil-bege-3.jpg",
+     "tipo": "normal"
+    },
+    {
+     "url": "img/g/retratil-bege-4.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Retrátil verde-oliva",
+   "descricao": "Assento desliza e o encosto reclina.",
+   "categoria": "Sofás",
+   "sub": "Retráteis",
+   "ordem": 9,
+   "fotos": [
+    {
+     "url": "img/verde-fechado.jpg",
+     "tipo": "fechado"
+    },
+    {
+     "url": "img/verde-aberto.jpg",
+     "tipo": "aberto"
+    },
+    {
+     "url": "img/g/verde-3.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Retrátil grafite",
+   "descricao": "Veludo com encosto capitonê e base de madeira.",
+   "categoria": "Sofás",
+   "sub": "Retráteis",
+   "ordem": 10,
+   "fotos": [
+    {
+     "url": "img/retratil-fechado.jpg",
+     "tipo": "fechado"
+    },
+    {
+     "url": "img/retratil-aberto.jpg",
+     "tipo": "aberto"
+    },
+    {
+     "url": "img/g/grafite-3.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Retrátil cinza de 3 lugares",
+   "descricao": "Três assentos independentes com almofadas de apoio.",
+   "categoria": "Sofás",
+   "sub": "Retráteis",
+   "ordem": 11,
+   "fotos": [
+    {
+     "url": "img/g/cinza3-1.jpg",
+     "tipo": "normal"
+    },
+    {
+     "url": "img/g/cinza3-2.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Sofá com chaise verde",
+   "descricao": "Aprovado pelo cachorro da casa.",
+   "categoria": "Sofás",
+   "sub": "Sem capitonê",
+   "ordem": 12,
+   "fotos": [
+    {
+     "url": "img/chaise-verde.jpg",
+     "tipo": "normal"
+    },
+    {
+     "url": "img/g/chaise-verde-2.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Sofá com chaise em linho",
+   "descricao": "Almofadas com vivo e base de madeira.",
+   "categoria": "Sofás",
+   "sub": "Sem capitonê",
+   "ordem": 13,
+   "fotos": [
+    {
+     "url": "img/chaise-cinza.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Orgânico com encosto baixo",
+   "descricao": "Tamanho médio. Assento curvo com cinco almofadas soltas apoiadas no encosto.",
+   "categoria": "Sofás",
+   "sub": "Orgânicos",
+   "ordem": 14,
+   "fotos": [
+    {
+     "url": "img/curvo-bege.jpg",
+     "tipo": "normal"
+    },
+    {
+     "url": "img/g/curvo-bege-2.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Orgânico grande, 2 módulos",
+   "descricao": "Formato longo para sala ampla. Dois módulos curvos com sete almofadas soltas.",
+   "categoria": "Sofás",
+   "sub": "Orgânicos",
+   "ordem": 15,
+   "fotos": [
+    {
+     "url": "img/curvo-longo.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Orgânico sem encosto",
+   "descricao": "Namoradeira em suede terracota. Só o assento curvo, com três almofadas de botão.",
+   "categoria": "Sofás",
+   "sub": "Orgânicos",
+   "ordem": 16,
+   "fotos": [
+    {
+     "url": "img/curvo-terracota.jpg",
+     "tipo": "normal"
+    },
+    {
+     "url": "img/g/curvo-terracota-2.jpg",
+     "tipo": "normal"
+    },
+    {
+     "url": "img/g/curvo-terracota-3.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Orgânico modular em meia-lua",
+   "descricao": "O maior deles: módulos com encosto alto que se encaixam em curva, com ponta arredondada.",
+   "categoria": "Sofás",
+   "sub": "Orgânicos",
+   "ordem": 17,
+   "fotos": [
+    {
+     "url": "img/modular-branco.jpg",
+     "tipo": "normal"
+    },
+    {
+     "url": "img/g/modular-branco-2.jpg",
+     "tipo": "normal"
+    },
+    {
+     "url": "img/g/modular-branco-3.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Poltrona concha com pufe",
+   "descricao": "Bouclê ferrugem e pés de metal.",
+   "categoria": "Poltronas",
+   "sub": "Poltronas",
+   "ordem": 18,
+   "fotos": [
+    {
+     "url": "img/poltrona-ferrugem.jpg",
+     "tipo": "normal"
+    },
+    {
+     "url": "img/g/poltrona-ferrugem-2.jpg",
+     "tipo": "normal"
+    },
+    {
+     "url": "img/g/poltrona-ferrugem-3.jpg",
+     "tipo": "normal"
+    },
+    {
+     "url": "img/g/poltrona-ferrugem-4.jpg",
+     "tipo": "normal"
+    },
+    {
+     "url": "img/g/poltrona-ferrugem-5.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Poltrona bola em bouclê",
+   "descricao": "Base giratória, tecido branco.",
+   "categoria": "Poltronas",
+   "sub": "Poltronas",
+   "ordem": 19,
+   "fotos": [
+    {
+     "url": "img/poltrona-boucle.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Par de poltronas caramelo",
+   "descricao": "Giratórias com recorte no braço.",
+   "categoria": "Poltronas",
+   "sub": "Poltronas",
+   "ordem": 20,
+   "fotos": [
+    {
+     "url": "img/poltronas-caramelo.jpg",
+     "tipo": "normal"
+    },
+    {
+     "url": "img/g/poltronas-caramelo-2.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Par de poltronas castanho",
+   "descricao": "Encosto com botões, base giratória.",
+   "categoria": "Poltronas",
+   "sub": "Poltronas",
+   "ordem": 21,
+   "fotos": [
+    {
+     "url": "img/poltronas-castanho.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Poltronas concha verde",
+   "descricao": "Veludo verde com base giratória.",
+   "categoria": "Poltronas",
+   "sub": "Poltronas",
+   "ordem": 22,
+   "fotos": [
+    {
+     "url": "img/poltronas.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Poltrona giratória cinza",
+   "descricao": "Tecido com desenho em losango.",
+   "categoria": "Poltronas",
+   "sub": "Poltronas",
+   "ordem": 23,
+   "fotos": [
+    {
+     "url": "img/poltrona-giratoria.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Poltrona do papai",
+   "descricao": "Reclinável em linho cinza.",
+   "categoria": "Poltronas",
+   "sub": "Poltronas do papai",
+   "ordem": 24,
+   "fotos": [
+    {
+     "url": "img/poltrona-reclinavel.jpg",
+     "tipo": "normal"
+    },
+    {
+     "url": "img/g/poltrona-reclinavel-2.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Conjunto 2 e 3 lugares",
+   "descricao": "Linho cinza-claro e pés de madeira.",
+   "categoria": "Conjuntos",
+   "sub": "",
+   "ordem": 25,
+   "fotos": [
+    {
+     "url": "img/conjunto.jpg",
+     "tipo": "normal"
+    },
+    {
+     "url": "img/g/conjunto-2.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Sala completa com pufe",
+   "descricao": "Sofá, duas poltronas e pufe no mesmo tecido.",
+   "categoria": "Conjuntos",
+   "sub": "",
+   "ordem": 26,
+   "fotos": [
+    {
+     "url": "img/conjunto-puff.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Almofadas do conjunto rústico",
+   "descricao": "Assentos e encostos novos para a madeira.",
+   "categoria": "Conjuntos",
+   "sub": "",
+   "ordem": 27,
+   "fotos": [
+    {
+     "url": "img/conjunto-rustico.jpg",
+     "tipo": "normal"
+    },
+    {
+     "url": "img/g/conjunto-rustico-2.jpg",
+     "tipo": "normal"
+    },
+    {
+     "url": "img/g/conjunto-rustico-3.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Almofadas da varanda",
+   "descricao": "Assentos sob medida para o conjunto de fibra.",
+   "categoria": "Conjuntos",
+   "sub": "",
+   "ordem": 28,
+   "fotos": [
+    {
+     "url": "img/conjunto-fibra.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Cabeceira capitonê",
+   "descricao": "Com tachas e recorte curvo.",
+   "categoria": "Cabeceiras",
+   "sub": "",
+   "ordem": 29,
+   "fotos": [
+    {
+     "url": "img/cabeceira-capitone.jpg",
+     "tipo": "normal"
+    }
+   ]
+  },
+  {
+   "titulo": "Cabeceira e baú",
+   "descricao": "Veludo bordô capitonê, todas as medidas.",
+   "categoria": "Cabeceiras",
+   "sub": "",
+   "ordem": 30,
+   "fotos": [
+    {
+     "url": "img/cabeceira-bau.jpg",
+     "tipo": "normal"
+    }
+   ]
+  }
+ ],
+ "antes": [
+  {
+   "titulo": "Sofá capitonê",
+   "descricao": "Do projeto no papel ao veludo verde entregue.",
+   "antes": "img/sofa-verde-desenho.jpg",
+   "depois": "img/sofa-verde.jpg"
+  },
+  {
+   "titulo": "Poltrona concha",
+   "descricao": "Concha com pés de metal e pufe, em bouclê ferrugem.",
+   "antes": "img/poltrona-ferrugem-desenho.jpg",
+   "depois": "img/poltrona-ferrugem.jpg"
+  },
+  {
+   "titulo": "Sofá orgânico",
+   "descricao": "Assento orgânico com cinco almofadas soltas.",
+   "antes": "img/curvo-bege-desenho.jpg",
+   "depois": "img/curvo-bege.jpg"
+  },
+  {
+   "titulo": "Retrátil bege",
+   "descricao": "Retrátil com assento e braços acolchoados com botões.",
+   "antes": "img/retratil-bege-desenho.jpg",
+   "depois": "img/retratil-bege.jpg"
+  },
+  {
+   "titulo": "Retrátil verde",
+   "descricao": "Suede verde-oliva com o assento puxado para frente.",
+   "antes": "img/verde-aberto-desenho.jpg",
+   "depois": "img/verde-aberto.jpg"
+  }
+ ],
+ "abre": [
+  {
+   "titulo": "Sofá-cama",
+   "descricao": "Veludo verde, braço reto. Puxa e vira cama de casal.",
+   "fechado": "img/cama-fechado.jpg",
+   "aberto": "img/cama-aberto.jpg"
+  },
+  {
+   "titulo": "Retrátil verde",
+   "descricao": "Suede verde-oliva com assento que desliza para frente.",
+   "fechado": "img/verde-fechado.jpg",
+   "aberto": "img/verde-aberto.jpg"
+  },
+  {
+   "titulo": "Retrátil cinza",
+   "descricao": "Veludo grafite com encosto capitonê e base de madeira.",
+   "fechado": "img/retratil-fechado.jpg",
+   "aberto": "img/retratil-aberto.jpg"
+  }
+ ]
+}

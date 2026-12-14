@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Astrol Móveis</title>
+<meta name="claude:search" content="Site demonstrativo de uma estofaria familiar que fabrica e reforma sofás, poltronas, cabeceiras e conjuntos sob medida. A pessoa vê fotos reais dos trabalhos filtradas por tipo, arrasta uma barra para ver o sofá-cama e o retrátil abrindo e pede orçamento pelo WhatsApp com a peça já escrita na mensagem. Visual inspirado no muro pintado à mão da oficina, com letras em terracota sobre caiado.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;600;700&family=Lexend:wght@300;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, popular e acolhedor: oficina de família
+   IDEA o muro caiado da oficina com o letreiro pintado à mão em terracota
+   PICTURE foto real do sofá-cama verde diante do muro; depois a barra que abre o sofá
+   COLOUR caiado #f1ece3, tinta #1e1b18, terracota #9c4436, veludo verde #1f5b50
+   TYPE Anton (letreiro) + Instrument Sans
+   LAYOUT laptop: letreiro à esquerda, foto alta à direita; celular: letreiro, foto, botões */
+:root{color-scheme:light dark;--bg:light-dark(#f1ece3,#161311);--panel:light-dark(#fbf8f3,#211d1a);--ink:light-dark(#2b211b,#f2ece3);--soft:light-dark(#6b5a4e,#bcb2a6);--on-paint:light-dark(#fff,#1e1714);--paint:light-dark(#9c4436,#dd8574);--velvet:light-dark(#1f5b50,#2f7f6f);--line:light-dark(#ddd4c6,#36302a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.005em;line-height:1.02;margin:0;color:var(--paint)}
+h1{font-size:clamp(44px,6.6vw,84px);text-transform:uppercase}
+h2{font-size:clamp(32px,4.2vw,50px)}
+h3{font-size:18px;margin:0}
+p{margin:0}
+img{display:block}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.demo{font-size:13px;color:var(--soft);text-align:center;padding:8px 16px;border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding-block:14px}
+.logo{font:24px Anton,Impact,sans-serif;color:var(--paint);text-decoration:none;letter-spacing:.02em}
+.logo{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
+.logo svg{width:56px;height:auto;flex:none;color:var(--paint)}
+.logo b{display:block;font:600 23px/1 Lexend,"Instrument Sans",system-ui,sans-serif;letter-spacing:-.01em}
+.logo i{display:block;font:300 13px/1.2 Lexend,"Instrument Sans",system-ui,sans-serif;font-style:normal;letter-spacing:.04em;margin-top:4px;color:var(--soft)}
+.logo small{font:600 13px "Instrument Sans",system-ui,sans-serif;color:var(--soft);margin-left:8px;letter-spacing:0}
+.links{display:flex;gap:16px;flex-wrap:wrap;font-weight:600;font-size:15px}
+@media(max-width:1180px){.links{display:none}}
+.links a{color:inherit;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--paint);color:var(--on-paint);text-decoration:none;font-weight:700;padding:13px 22px;border-radius:999px;min-height:48px;border:0;font-size:16px;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.hero{display:grid;gap:24px 40px;align-items:center;grid-template-areas:"text" "img" "facts"}
+.hero-text{grid-area:text}.hero-img{grid-area:img}.facts{grid-area:facts}
+.lede{font-size:18px;color:var(--soft);margin:18px 0 24px;max-width:30em}
+.facts{display:flex;flex-wrap:wrap;gap:10px 24px;font-weight:600;align-self:start}
+.facts span{border-top:2px solid var(--paint);padding-top:8px}
+.facts b{font:30px Anton,Impact,sans-serif;color:var(--paint);display:block;font-weight:400}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-img{border-radius:22px;overflow:hidden;aspect-ratio:3/4;max-height:min(78vh,720px);justify-self:stretch}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.mk{display:grid;gap:28px;align-items:center}
+.stage{position:relative;border-radius:22px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.stage canvas{display:block;width:100%;height:auto;max-height:640px;object-fit:contain}
+.pick h3{font-size:15px;margin:20px 0 10px}
+.pieces,.sws{display:flex;flex-wrap:wrap;gap:8px}
+.pieces button{font:600 15px "Instrument Sans",system-ui,sans-serif;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;min-height:44px}
+.pieces button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sw{width:46px;height:46px;border-radius:12px;border:3px solid var(--panel);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--paint)}
+.sw.orig{background:conic-gradient(#b8643a 0 25%,#265c4e 0 50%,#b8643a 0 75%,#265c4e 0)}
+.chosen{margin:14px 0 20px;color:var(--soft)}
+.velvet{background:var(--velvet);color:#f4efe7}
+.light .tabs button{border-color:var(--line);background:var(--panel);color:var(--ink)}
+.light .tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.velvet h2{color:#f4efe7}
+.velvet .soft{color:#d5e3de}
+.open{display:grid;gap:28px;align-items:center}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.tabs button,.chips button{font:600 15px "Instrument Sans",system-ui,sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.tabs button{border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff}
+.tabs button[aria-pressed=true]{background:#f4efe7;color:#1e1b18;border-color:#f4efe7}
+.cmp{position:relative;border-radius:20px;overflow:hidden;background:#0d2a25;max-height:640px;margin-inline:auto;width:100%}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .top{clip-path:inset(0 0 0 var(--cut,50%))}
+.bar{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:3px;background:#fff;transform:translateX(-50%);pointer-events:none}
+.knob{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#fff;color:#1e1b18;display:grid;place-items:center;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.lbl{position:absolute;top:12px;background:rgba(20,18,16,.72);color:#fff;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
+.chips button{border:1.5px solid var(--line);background:var(--panel);color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--paint);border-color:var(--paint);color:#fff}
+.chips small{opacity:.7;margin-left:4px}
+.chips.sub{margin-top:-12px}
+.chips.sub button{font-size:14px;min-height:40px;padding:8px 14px}
+.chips.sub button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tag{font-size:12px;font-weight:700;color:var(--paint)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card button.ph{padding:0;border:0;background:none;cursor:zoom-in;aspect-ratio:4/3;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.card button.ph:hover img{transform:scale(1.03)}
+.card .meta{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .meta p{color:var(--soft);font-size:14px}
+.card a{margin-top:auto;color:var(--paint);font-weight:700;text-decoration:none;font-size:15px}
+.story{display:grid;gap:28px;align-items:center}
+.story img{border-radius:20px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:26px}
+.steps div{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.steps b{font:34px Anton,Impact,sans-serif;color:var(--paint);font-weight:400;display:block;margin-bottom:6px}
+.steps p{color:var(--soft);font-size:15px;margin-top:4px}
+.close{display:grid;gap:20px;align-items:center}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between}
+dialog{border:0;padding:0;border-radius:18px;max-width:min(920px,94vw);background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:rgba(10,8,6,.8)}
+dialog img{width:100%;max-height:72vh;object-fit:contain;background:#000}
+.dimg{position:relative;background:#000}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1e1b18;font-size:30px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.arr.prev{left:12px}.arr.next{right:12px}
+.cnt{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(20,18,16,.75);color:#fff;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px}
+.card .ph{position:relative}
+.nfot{position:absolute;top:10px;right:10px;background:rgba(20,18,16,.75);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+dialog .dm{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px}
+@media(min-width:900px){.mk{grid-template-columns:5fr 6fr}.hero{grid-template-columns:6fr 5fr;grid-template-areas:"text img" "facts img"}.open{grid-template-columns:5fr 6fr}.story{grid-template-columns:1fr 1fr}.close{grid-template-columns:1fr auto}}
+@media(max-width:600px){.links{display:none}.hero-img{aspect-ratio:4/3}h1{font-size:40px}.lede{font-size:16px;margin:12px 0 18px}nav .btn{min-height:44px;padding:10px 16px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="demo">Versão de demonstração para a família. Todas as fotos são de trabalhos reais da Astrol.</div>
+
+<header class="band" style="padding-block:0">
+  <nav class="wrap">
+    <a class="logo" href="#topo" aria-label="Astrol Móveis, início"><svg viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M27 33V12a7 7 0 0 1 7-7h18a7 7 0 0 1 7 7v15"/><path d="M59 27V12a7 7 0 0 1 7-7h20a7 7 0 0 1 7 7v21"/><path d="M27 33h66"/><path d="M15 26a5 5 0 0 1 5 5v13h80V31a5 5 0 0 1 10 0v15a7 7 0 0 1-7 7H17a7 7 0 0 1-7-7V31a5 5 0 0 1 5-5z"/><path d="M24 54v8M96 54v8"/></svg><span><b>Astrol Móveis</b><i>design e elegância</i></span></a>
+    <div class="links"><a href="#monte">Escolha o tecido</a><a href="#antes">Antes e depois</a><a href="#abre">Abre e fecha</a><a href="#trabalhos">Trabalhos</a><a href="#historia">Nossa oficina</a></div>
+    <a class="btn" id="navWa" href="#">Pedir orçamento</a>
+  </nav>
+</header>
+
+<section class="band" id="topo" style="padding-top:12px">
+  <div class="wrap hero">
+    <div class="hero-text">
+      <h1>Fabricamos e reformamos estofados em geral. Sob medida.</h1>
+      <p class="lede">Sofás, retráteis, sofá-cama, poltronas, cabeceiras e conjuntos, feitos na nossa oficina e entregues na sua casa.</p>
+      <div class="cta"><a class="btn" id="heroWa" href="#">Chamar no WhatsApp</a><a class="btn ghost" href="#trabalhos">Ver trabalhos</a></div>
+    </div>
+    <div class="facts"><span><b>49 anos</b>de trabalho</span><span><b>Sob medida</b>do seu tamanho</span><span><b>Rua São Miguel</b>nº 1331</span></div>
+    <div class="hero-img"><img src="img/hero.jpg" alt="Sofá-cama de veludo verde aberto diante do muro pintado da oficina Astrol"></div>
+  </div>
+</section>
+
+<section class="band" id="monte" style="padding-top:0">
+  <div class="wrap mk">
+    <div class="pick">
+      <h2>Escolha o tecido</h2>
+      <p style="color:var(--soft);margin-top:12px">Peças reais que fizemos. Toque numa cor e veja como ficaria na sua sala.</p>
+      <h3>1. A peça</h3>
+      <div class="pieces" id="pieces"></div>
+      <h3>2. O tecido</h3>
+      <div class="sws" id="sws"></div>
+      <p class="chosen" id="chosen"></p>
+      <a class="btn" id="mkWa" href="#">Quero orçamento assim</a>
+      <p style="color:var(--soft);font-size:13px;margin-top:12px">Simulação de cor feita na foto. O tom real pode variar; peça as amostras de tecido pelo WhatsApp.</p>
+    </div>
+    <div class="stage"><canvas id="cv" role="img" aria-label="Foto da peça com o tecido escolhido"></canvas></div>
+  </div>
+</section>
+
+<section class="band velvet" id="antes">
+  <div class="wrap open" data-slider="antes">
+    <div>
+      <h2>Antes e depois</h2>
+      <p class="soft" style="margin-top:12px">Arraste a barra e veja a peça sair do papel e chegar pronta na sala.</p>
+      <div class="tabs"></div>
+      <p class="soft note"></p>
+    </div>
+    <div class="cmp">
+      <img class="a" alt=""><img class="top b" alt="">
+      <span class="lbl la" style="left:12px">Antes</span><span class="lbl lb" style="right:12px">Depois</span>
+      <div class="bar"><span class="knob">⇆</span></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois">
+    </div>
+  </div>
+</section>
+
+<section class="band light" id="abre">
+  <div class="wrap open" data-slider="abre">
+    <div>
+      <h2>Abre e fecha</h2>
+      <p style="margin-top:12px;color:var(--soft)">Retráteis e sofá-cama de verdade. Arraste para ver fechado e aberto.</p>
+      <div class="tabs"></div>
+      <p class="note" style="color:var(--soft)"></p>
+    </div>
+    <div class="cmp">
+      <img class="a" alt=""><img class="top b" alt="">
+      <span class="lbl la" style="left:12px">Fechado</span><span class="lbl lb" style="right:12px">Aberto</span>
+      <div class="bar"><span class="knob">⇆</span></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Arraste para ver a peça fechada e aberta">
+    </div>
+  </div>
+</section>
+
+<section class="band" id="trabalhos">
+  <div class="wrap">
+    <h2>Trabalhos que já entregamos</h2>
+    <p class="soft" style="margin-top:10px;color:var(--soft)">Toque na foto para ampliar. Gostou de uma? Peça um orçamento parecido.</p>
+    <div class="chips" id="chips"></div>
+    <div class="chips sub" id="subchips" hidden></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band velvet" id="historia">
+  <div class="wrap story">
+    <img src="img/lateral.jpg" alt="Sofá de veludo verde pronto na oficina, ao lado do muro pintado" loading="lazy">
+    <div>
+      <h2>Uma oficina de família</h2>
+      <p class="soft" style="margin-top:14px">São 49 anos cortando espuma, montando estrutura e costurando tecido na mesma oficina. O letreiro pintado no muro diz o que a gente faz até hoje: fabricamos e reformamos estofados em geral, sob medida.</p>
+      <p class="soft" style="margin-top:12px">O sofá antigo da família não precisa ir embora. Na reforma ele volta com espuma, estrutura e tecido novos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Como pedir o seu</h2>
+    <div class="steps">
+      <div><b>1</b><h3>Mande uma foto</h3><p>Da peça para reformar ou de um modelo que você gostou.</p></div>
+      <div><b>2</b><h3>Diga as medidas</h3><p>A gente faz do tamanho do seu espaço.</p></div>
+      <div><b>3</b><h3>Escolha o tecido</h3><p>Veludo, linho, bouclê, suede ou couro sintético.</p></div>
+      <div><b>4</b><h3>Receba em casa</h3><p>Peça pronta entregue no seu endereço.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap close">
+    <h2>Seu estofado merece uma segunda chance</h2>
+    <div class="cta"><a class="btn" id="closeWa" href="#">Chamar no WhatsApp</a><a class="btn ghost" href="https://www.instagram.com/astrolmoveis/">Seguir no Instagram</a></div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:26px">
+  <span style="display:flex;align-items:center;gap:12px"><svg style="width:44px;height:auto;color:var(--ink)" viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M27 33V12a7 7 0 0 1 7-7h18a7 7 0 0 1 7 7v15"/><path d="M59 27V12a7 7 0 0 1 7-7h20a7 7 0 0 1 7 7v21"/><path d="M27 33h66"/><path d="M15 26a5 5 0 0 1 5 5v13h80V31a5 5 0 0 1 10 0v15a7 7 0 0 1-7 7H17a7 7 0 0 1-7-7V31a5 5 0 0 1 5-5z"/><path d="M24 54v8M96 54v8"/></svg><span><b style="color:var(--ink)">Astrol Móveis</b> · Rua São Miguel, 1331</span></span>
+  <span>WhatsApp (81) 98743-4343</span>
+  <span>@astrolmoveis</span>
+</footer>
+
+<dialog id="dlg"><div class="dimg"><img id="dImg" alt=""><button class="arr prev" id="dPrev" type="button" aria-label="Foto anterior">‹</button><button class="arr next" id="dNext" type="button" aria-label="Próxima foto">›</button><span class="cnt" id="dCnt"></span></div><div class="dm"><b id="dTxt"></b><div class="cta"><a class="btn" id="dWa" href="#">Quero um parecido</a><button class="btn ghost" id="dClose" type="button">Fechar</button></div></div></dialog>
+
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script>
+{
+const WA='5581987434343';
+const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const general=wa('Olá! Vi o site da Astrol Móveis e queria fazer um orçamento.');
+['navWa','heroWa','closeWa'].forEach(id=>$(id).href=general);
+
+const slider=(key,items,L)=>{const r=document.querySelector(`[data-slider="${key}"]`);const sec=r.closest('section');if(!items.length){sec.hidden=true;return}sec.hidden=false;const q=s=>r.querySelector(s),cmp=q('.cmp'),rng=q('input');
+ q('.a').onload=e=>{const im=e.target;if(im.naturalWidth)cmp.style.aspectRatio=`${im.naturalWidth}/${im.naturalHeight}`};
+ const show=i=>{const o=items[i];q('.a').src=o.a;q('.b').src=o.b;q('.a').alt=`${o.n}: ${L[0]}`;q('.b').alt=`${o.n}: ${L[1]}`;q('.note').textContent=o.t||'';rng.value=50;cmp.style.setProperty('--cut','50%');r.querySelectorAll('.tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
+ q('.tabs').innerHTML=items.map((o,i)=>`<button type="button" data-i="${i}">${esc(o.n)}</button>`).join('');
+ q('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
+ rng.oninput=e=>cmp.style.setProperty('--cut',e.target.value+'%');show(0)};
+
+const mkPieces=[{n:'Poltrona concha',f:'poltrona-ferrugem',o:'Bouclê ferrugem'},{n:'Orgânico sem encosto',f:'curvo-terracota',o:'Suede terracota'},{n:'Sofá capitonê',f:'sofa-verde',o:'Veludo verde'}];
+const fabrics=[{n:'Original',c:null},{n:'Bouclê off-white',c:[236,229,216]},{n:'Linho cinza',c:[150,146,140]},{n:'Veludo verde',c:[34,92,78]},{n:'Veludo azul',c:[44,66,112]},{n:'Veludo rosa',c:[206,140,132]},{n:'Suede caramelo',c:[176,112,62]},{n:'Mostarda',c:[198,150,46]},{n:'Vinho',c:[112,32,44]}];
+let mp=0,mf=0,base=null,mask=null,lum=null,mean=1;
+const cv=$('cv'),ctx=cv.getContext('2d',{willReadFrequently:true});
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+const paint=()=>{if(!base)return;const f=fabrics[mf];const out=ctx.createImageData(cv.width,cv.height),d=out.data,b=base.data;if(!f.c){d.set(b)}else{const[t0,t1,t2]=f.c;for(let i=0,p=0;i<d.length;i+=4,p++){const a=mask[p];if(a===0){d[i]=b[i];d[i+1]=b[i+1];d[i+2]=b[i+2]}else{const k=1+(lum[p]/mean-1)*0.85,w=a/255;d[i]=b[i]*(1-w)+Math.min(255,t0*k)*w;d[i+1]=b[i+1]*(1-w)+Math.min(255,t1*k)*w;d[i+2]=b[i+2]*(1-w)+Math.min(255,t2*k)*w}d[i+3]=255}}ctx.putImageData(out,0,0);const p=mkPieces[mp],fn=f.c?f.n:p.o;$('chosen').textContent=`${p.n} em ${fn.toLowerCase()}`;$('mkWa').href=wa(`Olá! Vi no site e queria um orçamento de ${p.n.toLowerCase()} em ${fn.toLowerCase()}.`);document.querySelectorAll('#pieces button').forEach((x,j)=>x.setAttribute('aria-pressed',j===mp));document.querySelectorAll('#sws .sw').forEach((x,j)=>x.setAttribute('aria-pressed',j===mf))};
+const loadPiece=async i=>{mp=i;try{const p=mkPieces[i];const[im,mk]=await Promise.all([loadImg(`img/${p.f}.jpg`),loadImg(`img/${p.f}-mask.png`)]);if(mp!==i)return;cv.width=im.naturalWidth;cv.height=im.naturalHeight;ctx.drawImage(mk,0,0,cv.width,cv.height);const md=ctx.getImageData(0,0,cv.width,cv.height).data;ctx.drawImage(im,0,0);base=ctx.getImageData(0,0,cv.width,cv.height);const n=cv.width*cv.height;mask=new Uint8Array(n);lum=new Float32Array(n);let s=0,c=0;const b=base.data;for(let p=0,j=0;p<n;p++,j+=4){mask[p]=md[j];const l=0.299*b[j]+0.587*b[j+1]+0.114*b[j+2];lum[p]=l;if(md[j]>200){s+=l;c++}}mean=c?s/c:128;paint()}catch(e){$('chosen').textContent='Não foi possível carregar a foto.'}};
+$('pieces').innerHTML=mkPieces.map((p,i)=>`<button type="button" data-i="${i}">${p.n}</button>`).join('');
+$('sws').innerHTML=fabrics.map((f,i)=>`<button type="button" class="sw${f.c?'':' orig'}" data-i="${i}" title="${f.n}" aria-label="${f.n}"${f.c?` style="background:rgb(${f.c})"`:''}></button>`).join('');
+$('pieces').addEventListener('click',e=>{const b=e.target.closest('button');if(b)loadPiece(+b.dataset.i)});
+$('sws').addEventListener('click',e=>{const b=e.target.closest('.sw');if(b){mf=+b.dataset.i;paint()}});
+mf=4;loadPiece(0);
+
+let works=[],tax={},cats=['Todos'],sb=null;
+let cat='Todos',sub='';
+const pics=w=>w.fotos.map(f=>f.url);
+const renderGrid=()=>{
+  $('chips').innerHTML=cats.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}<small>${c==='Todos'?works.length:works.filter(w=>w.categoria===c).length}</small></button>`).join('');
+  const subs=cat==='Todos'?[]:(tax[cat]||[]).filter(s=>works.some(w=>w.categoria===cat&&w.sub===s));
+  $('subchips').hidden=!subs.length;
+  $('subchips').innerHTML=subs.length?[`<button type="button" data-s="" aria-pressed="${sub===''}">Todos</button>`,...subs.map(s=>`<button type="button" data-s="${esc(s)}" aria-pressed="${s===sub}">${esc(s)}<small>${works.filter(w=>w.categoria===cat&&w.sub===s).length}</small></button>`)].join(''):'';
+  $('grid').innerHTML=works.map((w,i)=>[w,i]).filter(([w])=>(cat==='Todos'||w.categoria===cat)&&(!sub||w.sub===sub)).map(([w,i])=>{const n=w.fotos.length;return `<div class="card"><button class="ph" type="button" data-i="${i}" aria-label="Ampliar ${esc(w.titulo)}"><img src="${esc(w.fotos[0]?.url||'')}" alt="${esc(w.titulo)}" loading="lazy">${n>1?`<span class="nfot">${n} fotos</span>`:''}</button><div class="meta"><span class="tag">${esc(w.categoria)}${w.sub&&w.sub!==w.categoria?' · '+esc(w.sub):''}</span><h3>${esc(w.titulo)}</h3><p>${esc(w.descricao||'')}</p><a data-i="${i}" href="${wa('Olá! Vi no site o trabalho "'+w.titulo+'" e queria um orçamento parecido.')}">Quero um parecido →</a></div></div>`}).join('');
+};
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;sub='';renderGrid()}});
+$('subchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sub=b.dataset.s;renderGrid()}});
+const clique=(w,tipo)=>{if(sb&&w&&w.id)sb.from('cliques').insert({trabalho_id:w.id,tipo}).then(()=>{},()=>{})};
+$('grid').addEventListener('click',e=>{const a=e.target.closest('a[data-i]');if(a)clique(works[+a.dataset.i],'whatsapp')});
+const dlg=$('dlg');
+let dw=null,di=0;
+const dShow=()=>{const p=pics(dw);di=(di+p.length)%p.length;$('dImg').src=p[di];$('dImg').alt=`${dw.titulo}, foto ${di+1} de ${p.length}`;const many=p.length>1;$('dPrev').hidden=!many;$('dNext').hidden=!many;$('dCnt').hidden=!many;$('dCnt').textContent=`${di+1} / ${p.length}`};
+$('dPrev').addEventListener('click',()=>{di--;dShow()});$('dNext').addEventListener('click',()=>{di++;dShow()});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){di--;dShow()}if(e.key==='ArrowRight'){di++;dShow()}});
+let tx=null;$('dImg').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});$('dImg').addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40){di+=dx<0?1:-1;dShow()}tx=null});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('button.ph');if(!b)return;const w=works[+b.dataset.i];dw=w;di=0;dShow();$('dTxt').textContent=w.titulo;$('dWa').href=wa('Olá! Vi no site o trabalho "'+w.titulo+'" e queria um orçamento parecido.');$('dWa').onclick=()=>clique(w,'whatsapp');clique(w,'abriu');try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}});
+$('dClose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+const usarDados=(d)=>{tax=d.categorias;works=d.trabalhos.filter(w=>w.fotos.length);cats=['Todos',...Object.keys(tax).filter(c=>works.some(w=>w.categoria===c))];
+  slider('antes',d.antes.map(o=>({n:o.titulo,t:o.descricao,a:o.antes,b:o.depois})),['Antes','Depois']);
+  slider('abre',d.abre.map(o=>({n:o.titulo,t:o.descricao,a:o.fechado,b:o.aberto})),['Fechado','Aberto']);
+  renderGrid()};
+const doBanco=async(local)=>{const C=window.ASTROL_CONFIG||{};
+  if(!C.supabaseUrl||!C.supabaseKey||!window.supabase)return null;
+  sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);
+  const [{data:cs,error:e1},{data:ts,error:e2}]=await Promise.all([sb.from('categorias').select('id,nome,pai_id,ordem').order('ordem'),sb.from('trabalhos').select('id,titulo,descricao,categoria_id,ordem,fotos(caminho,tipo,ordem)').eq('publicado',true).order('ordem')]);
+  if(e1||e2)throw e1||e2;
+  const byId=Object.fromEntries(cs.map(c=>[c.id,c]));const t={};
+  cs.filter(c=>!c.pai_id).forEach(c=>t[c.nome]=[]);cs.filter(c=>c.pai_id&&byId[c.pai_id]).forEach(c=>t[byId[c.pai_id].nome].push(c.nome));
+  const url=c=>c.startsWith('img/')?c:sb.storage.from('fotos').getPublicUrl(c).data.publicUrl;
+  const trabalhos=ts.map(w=>{const c=byId[w.categoria_id];const pai=c&&c.pai_id?byId[c.pai_id]:null;return{id:w.id,titulo:w.titulo,descricao:w.descricao,categoria:pai?pai.nome:(c?c.nome:''),sub:pai?c.nome:'',fotos:(w.fotos||[]).sort((a,b)=>a.ordem-b.ordem).map(f=>({url:url(f.caminho),tipo:f.tipo}))}});
+  const par=(a,b)=>trabalhos.filter(w=>w.fotos.some(f=>f.tipo===a)&&w.fotos.some(f=>f.tipo===b)).map(w=>({titulo:w.titulo,descricao:w.descricao,[a]:w.fotos.find(f=>f.tipo===a).url,[b]:w.fotos.find(f=>f.tipo===b).url}));
+  const an=par('antes','depois'),ab=par('fechado','aberto');
+  return{categorias:t,trabalhos,antes:an.length?an:local.antes,abre:ab.length?ab:local.abre}};
+(async()=>{let local={categorias:{},trabalhos:[],antes:[],abre:[]};
+  try{local=await (await fetch('data/trabalhos.json')).json()}catch(_){}
+  let d=null;try{d=await doBanco(local)}catch(err){console.warn('Banco indisponível, usando fotos locais',err)}
+  usarDados(d&&d.trabalhos.length?d:local)})();
+}
+</script>
+
+</body>
+</html>

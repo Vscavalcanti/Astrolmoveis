@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Painel Astrol</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1ece3;--panel:#fbf8f3;--ink:#1e1b18;--soft:#6a6159;--paint:#9c4436;--velvet:#1f5b50;--line:#ddd4c6;--bad:#a3271b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;color:var(--paint);margin:0;line-height:1.05}
+h1{font-size:30px}h2{font-size:26px;margin-bottom:14px}
+.wrap{max-width:1100px;margin:0 auto;padding:20px max(4vw,16px) 60px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:20px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+input[type=text],input[type=email],input[type=password],textarea,select{width:100%;font:16px "Instrument Sans",system-ui,sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:700 15px "Instrument Sans",system-ui,sans-serif;padding:11px 18px;border-radius:999px;border:0;background:var(--velvet);color:#fff;cursor:pointer;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.small{min-height:36px;padding:6px 12px;font-size:14px}
+.btn.danger{background:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{font:600 15px "Instrument Sans",system-ui,sans-serif;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--soft);cursor:pointer;margin-top:6px}
+.drop.on{border-color:var(--velvet);background:#e6efe9}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.th{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.th img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.th .ctl{padding:8px;display:flex;flex-direction:column;gap:6px}
+.th select{padding:6px 8px;font-size:14px}
+.th .bt{display:flex;gap:4px}
+.th .bt button{flex:1;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:5px;cursor:pointer;font-size:14px}
+.first{font-size:12px;font-weight:700;color:var(--paint)}
+.list{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+.item img{width:72px;height:54px;object-fit:cover;border-radius:8px;background:var(--line)}
+.item small{color:var(--soft);display:block}
+.item .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.msg{margin-top:12px;font-weight:600}
+.msg.err{color:var(--bad)}
+.hint{color:var(--soft);font-size:14px}
+.cats li{margin:6px 0}
+.cats ul{padding-left:20px}
+.confirm{background:#fbe9e6;border:1px solid #e6b8b0;border-radius:10px;padding:10px;margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media(max-width:600px){.item{grid-template-columns:56px 1fr}.item .acts{grid-column:1/-1;justify-content:flex-start}.item img{width:56px;height:44px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div style="display:flex;align-items:center;gap:12px"><svg style="width:52px;height:auto;color:#2b211b" viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M27 33V12a7 7 0 0 1 7-7h18a7 7 0 0 1 7 7v15"/><path d="M59 27V12a7 7 0 0 1 7-7h20a7 7 0 0 1 7 7v21"/><path d="M27 33h66"/><path d="M15 26a5 5 0 0 1 5 5v13h80V31a5 5 0 0 1 10 0v15a7 7 0 0 1-7 7H17a7 7 0 0 1-7-7V31a5 5 0 0 1 5-5z"/><path d="M24 54v8M96 54v8"/></svg><h1>PAINEL ASTROL MÓVEIS</h1></div><div id="who" class="hint"></div></header>
+
+<section class="box" id="cfgBox" hidden>
+  <h2>Falta configurar</h2>
+  <p>Abra o arquivo <b>config.js</b> e cole a <b>Project URL</b> e a chave <b>anon public</b> do Supabase. Depois recarregue esta página.</p>
+</section>
+
+<section class="box" id="loginBox" hidden>
+  <h2>Entrar</h2>
+  <form id="loginForm">
+    <label for="lEmail">E-mail</label><input type="email" id="lEmail" autocomplete="username" required>
+    <label for="lPass">Senha</label><input type="password" id="lPass" autocomplete="current-password" required>
+    <p style="margin-top:16px"><button class="btn" type="submit">Entrar</button></p>
+    <p class="msg" id="loginMsg"></p>
+  </form>
+</section>
+
+<main id="app" hidden>
+  <div class="tabs" id="tabs">
+    <button type="button" data-t="novo" aria-pressed="true">Novo trabalho</button>
+    <button type="button" data-t="lista">Trabalhos</button>
+    <button type="button" data-t="cats">Categorias</button>
+  </div>
+
+  <section class="box" id="t-novo">
+    <h2 id="formTitle">Novo trabalho</h2>
+    <form id="wForm">
+      <div class="row">
+        <div><label for="fTitulo">Nome da peça</label><input type="text" id="fTitulo" required placeholder="Ex.: Sofá retrátil em linho cinza"></div>
+        <div><label for="fCat">Categoria</label><select id="fCat" required></select></div>
+      </div>
+      <label for="fDesc">Descrição curta</label><textarea id="fDesc" placeholder="Tecido, detalhes, medidas…"></textarea>
+      <label><input type="checkbox" id="fPub" checked> Mostrar no site</label>
+      <label>Fotos</label>
+      <div class="drop" id="drop" tabindex="0">Toque para escolher fotos ou arraste aqui.<br><span class="hint">A primeira foto vira a capa. As fotos são diminuídas e a localização GPS é apagada antes do envio.</span></div>
+      <input type="file" id="fFiles" accept="image/*" multiple hidden>
+      <div class="thumbs" id="thumbs"></div>
+      <p class="hint" style="margin-top:10px">Marque <b>Antes</b> e <b>Depois</b> para aparecer em "Antes e depois". Marque <b>Fechado</b> e <b>Aberto</b> para aparecer em "Abre e fecha".</p>
+      <p style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit" id="saveBtn">Salvar trabalho</button><button class="btn ghost" type="button" id="cancelEdit" hidden>Cancelar edição</button></p>
+      <p class="msg" id="saveMsg"></p>
+    </form>
+  </section>
+
+  <section class="box" id="t-lista" hidden>
+    <h2>Trabalhos no site</h2>
+    <p class="hint" id="listHint"></p>
+    <div class="list" id="list"></div>
+    <div id="importBox" hidden style="margin-top:16px">
+      <p>O banco está vazio. Quer trazer os 31 trabalhos que já estão no site?</p>
+      <button class="btn" type="button" id="importBtn">Importar trabalhos do site</button>
+      <p class="msg" id="importMsg"></p>
+    </div>
+  </section>
+
+  <section class="box" id="t-cats" hidden>
+    <h2>Categorias</h2>
+    <div class="cats" id="catTree"></div>
+    <form id="catForm" class="row" style="margin-top:12px">
+      <div><label for="cNome">Nova categoria</label><input type="text" id="cNome" required placeholder="Ex.: Bancos"></div>
+      <div><label for="cPai">Dentro de</label><select id="cPai"></select></div>
+      <div style="align-self:end"><button class="btn" type="submit">Adicionar</button></div>
+    </form>
+    <p class="msg" id="catMsg"></p>
+  </section>
+  <p><button class="btn ghost small" type="button" id="logout">Sair</button></p>
+</main>
+</div>
+
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C=window.ASTROL_CONFIG||{};
+if(!C.supabaseUrl||!C.supabaseKey){$('cfgBox').hidden=false}else{
+const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);
+const TIPOS=['normal','antes','depois','fechado','aberto'];
+const NOMES={normal:'Normal',antes:'Antes',depois:'Depois',fechado:'Fechado',aberto:'Aberto'};
+let cats=[],works=[],photos=[],editId=null;
+const say=(id,t,err)=>{$(id).textContent=t;$(id).className='msg'+(err?' err':'')};
+const pubUrl=c=>c.startsWith('img/')?c:sb.storage.from('fotos').getPublicUrl(c).data.publicUrl;
+
+/* login */
+const show=async()=>{const{data:{session}}=await sb.auth.getSession();
+  if(!session){$('loginBox').hidden=false;$('app').hidden=true;$('who').textContent='';return}
+  $('loginBox').hidden=true;$('app').hidden=false;$('who').textContent=session.user.email;
+  await loadAll()};
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();say('loginMsg','Entrando…');
+  const{error}=await sb.auth.signInWithPassword({email:$('lEmail').value.trim(),password:$('lPass').value});
+  if(error)return say('loginMsg','E-mail ou senha incorretos.',true);say('loginMsg','');show()});
+$('logout').addEventListener('click',async()=>{await sb.auth.signOut();show()});
+
+/* abas */
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  ['novo','lista','cats'].forEach(t=>$('t-'+t).hidden=t!==b.dataset.t)});
+const goTab=t=>document.querySelector(`#tabs button[data-t="${t}"]`).click();
+
+/* dados */
+const loadAll=async()=>{
+  const[{data:c,error:e1},{data:w,error:e2},{data:k}]=await Promise.all([
+    sb.from('categorias').select('*').order('ordem'),
+    sb.from('trabalhos').select('id,titulo,descricao,categoria_id,ordem,publicado,fotos(id,caminho,tipo,ordem)').order('ordem'),
+    sb.from('cliques').select('trabalho_id,tipo')]);
+  if(e1||e2){say('saveMsg','Não consegui ler o banco. Seu usuário já foi marcado como admin?',true);return}
+  cats=c;works=w.map(x=>({...x,fotos:(x.fotos||[]).sort((a,b)=>a.ordem-b.ordem),zap:(k||[]).filter(q=>q.trabalho_id===x.id&&q.tipo==='whatsapp').length,vis:(k||[]).filter(q=>q.trabalho_id===x.id&&q.tipo==='abriu').length}));
+  renderCats();renderList()};
+const catLabel=id=>{const c=cats.find(x=>x.id===id);if(!c)return'Sem categoria';const p=cats.find(x=>x.id===c.pai_id);return p?`${p.nome} · ${c.nome}`:c.nome};
+const catOptions=(sel,withNone)=>{const tops=cats.filter(c=>!c.pai_id);
+  return (withNone?'<option value="">(categoria principal)</option>':'<option value="" disabled selected>Escolha…</option>')+tops.map(t=>{const subs=cats.filter(c=>c.pai_id===t.id);
+    return withNone?`<option value="${t.id}">${esc(t.nome)}</option>`:`<option value="${t.id}"${sel===t.id?' selected':''}>${esc(t.nome)}${subs.length?' (geral)':''}</option>`+subs.map(s=>`<option value="${s.id}"${sel===s.id?' selected':''}>&nbsp;&nbsp;${esc(t.nome)} › ${esc(s.nome)}</option>`).join('')}).join('')};
+
+/* categorias */
+const renderCats=()=>{$('fCat').innerHTML=catOptions(editId?works.find(w=>w.id===editId)?.categoria_id:null);$('cPai').innerHTML=catOptions(null,true);
+  const tops=cats.filter(c=>!c.pai_id);
+  $('catTree').innerHTML='<ul>'+tops.map(t=>`<li><b>${esc(t.nome)}</b> <button class="btn ghost small" data-del="${t.id}" type="button">Apagar</button><ul>${cats.filter(c=>c.pai_id===t.id).map(s=>`<li>${esc(s.nome)} <button class="btn ghost small" data-del="${s.id}" type="button">Apagar</button></li>`).join('')}</ul></li>`).join('')+'</ul>'};
+$('catForm').addEventListener('submit',async e=>{e.preventDefault();const nome=$('cNome').value.trim();if(!nome)return;
+  const pai=$('cPai').value?+$('cPai').value:null;const ordem=cats.filter(c=>c.pai_id===pai).length+1;
+  const{error}=await sb.from('categorias').insert({nome,pai_id:pai,ordem});if(error)return say('catMsg','Erro: '+error.message,true);
+  $('cNome').value='';say('catMsg','Categoria criada.');loadAll()});
+$('catTree').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=+b.dataset.del;const c=cats.find(x=>x.id===id);
+  const used=works.filter(w=>w.categoria_id===id).length;
+  askConfirm(b.parentElement,`Apagar "${c.nome}"?${used?` ${used} trabalho(s) ficarão sem categoria.`:''}`,async()=>{const{error}=await sb.from('categorias').delete().eq('id',id);if(error)return say('catMsg','Erro: '+error.message,true);loadAll()})});
+
+/* confirmação dentro da página */
+const askConfirm=(where,text,ok)=>{where.querySelector('.confirm')?.remove();const d=document.createElement('div');d.className='confirm';
+  d.innerHTML=`<span>${esc(text)}</span><button class="btn danger small" type="button">Sim, apagar</button><button class="btn ghost small" type="button">Não</button>`;
+  const[y,n]=d.querySelectorAll('button');y.onclick=()=>{d.remove();ok()};n.onclick=()=>d.remove();where.appendChild(d)};
+
+/* fotos: escolher, ordenar, tipo */
+const addFiles=files=>{[...files].filter(f=>f.type.startsWith('image/')).forEach(f=>photos.push({file:f,url:URL.createObjectURL(f),tipo:'normal'}));renderThumbs()};
+$('drop').addEventListener('click',()=>$('fFiles').click());
+$('drop').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('fFiles').click()}});
+$('fFiles').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
+['dragover','dragenter'].forEach(t=>$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.add('on')}));
+['dragleave','drop'].forEach(t=>$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.remove('on')}));
+$('drop').addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+const renderThumbs=()=>{$('thumbs').innerHTML=photos.map((p,i)=>`<div class="th"><img src="${esc(p.url)}" alt=""><div class="ctl">${i===0?'<span class="first">Capa</span>':''}<select data-i="${i}" aria-label="Tipo da foto">${TIPOS.map(t=>`<option value="${t}"${p.tipo===t?' selected':''}>${NOMES[t]}</option>`).join('')}</select><div class="bt"><button type="button" data-a="up" data-i="${i}" aria-label="Mover para trás">←</button><button type="button" data-a="dn" data-i="${i}" aria-label="Mover para frente">→</button><button type="button" data-a="rm" data-i="${i}" aria-label="Remover">✕</button></div></div></div>`).join('')};
+$('thumbs').addEventListener('change',e=>{if(e.target.dataset.i)photos[+e.target.dataset.i].tipo=e.target.value});
+$('thumbs').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const i=+b.dataset.i;
+  if(b.dataset.a==='rm'){const[p]=photos.splice(i,1);if(p.id)p.removed=true,removedPhotos.push(p)}
+  if(b.dataset.a==='up'&&i>0)[photos[i-1],photos[i]]=[photos[i],photos[i-1]];
+  if(b.dataset.a==='dn'&&i<photos.length-1)[photos[i+1],photos[i]]=[photos[i],photos[i+1]];renderThumbs()});
+let removedPhotos=[];
+
+/* diminui a foto e apaga GPS/EXIF redesenhando no canvas */
+const shrink=file=>new Promise(async(ok,no)=>{try{
+  const bmp=await createImageBitmap(file,{imageOrientation:'from-image'}).catch(()=>null);
+  const src=bmp||await new Promise((r,j)=>{const im=new Image();im.onload=()=>r(im);im.onerror=j;im.src=URL.createObjectURL(file)});
+  const W=src.width,H=src.height,s=Math.min(1,1600/Math.max(W,H));const cv=document.createElement('canvas');cv.width=Math.round(W*s);cv.height=Math.round(H*s);
+  cv.getContext('2d').drawImage(src,0,0,cv.width,cv.height);cv.toBlob(b=>b?ok(b):no(new Error('falha ao converter')),'image/jpeg',0.82)}catch(e){no(e)}});
+
+/* salvar */
+$('wForm').addEventListener('submit',async e=>{e.preventDefault();
+  if(!$('fCat').value)return say('saveMsg','Escolha a categoria.',true);
+  if(!photos.length)return say('saveMsg','Adicione pelo menos uma foto.',true);
+  $('saveBtn').disabled=true;
+  try{
+    const row={titulo:$('fTitulo').value.trim(),descricao:$('fDesc').value.trim(),categoria_id:+$('fCat').value,publicado:$('fPub').checked};
+    let id=editId;
+    if(id){const{error}=await sb.from('trabalhos').update(row).eq('id',id);if(error)throw error}
+    else{row.ordem=works.length;const{data,error}=await sb.from('trabalhos').insert(row).select('id').single();if(error)throw error;id=data.id}
+    for(const p of removedPhotos){await sb.from('fotos').delete().eq('id',p.id);if(!p.caminho.startsWith('img/'))await sb.storage.from('fotos').remove([p.caminho])}
+    for(let i=0;i<photos.length;i++){const p=photos[i];say('saveMsg',`Enviando foto ${i+1} de ${photos.length}…`);
+      if(p.id){await sb.from('fotos').update({tipo:p.tipo,ordem:i}).eq('id',p.id);continue}
+      const blob=await shrink(p.file);const path=`t${id}/${Date.now()}-${i}.jpg`;
+      const{error:up}=await sb.storage.from('fotos').upload(path,blob,{contentType:'image/jpeg'});if(up)throw up;
+      const{error:fe}=await sb.from('fotos').insert({trabalho_id:id,caminho:path,tipo:p.tipo,ordem:i});if(fe)throw fe}
+    say('saveMsg',editId?'Trabalho atualizado.':'Trabalho salvo e já está no site.');resetForm(true);await loadAll()
+  }catch(err){say('saveMsg','Erro ao salvar: '+(err.message||err),true)}
+  $('saveBtn').disabled=false});
+const resetForm=keepMsg=>{editId=null;photos=[];removedPhotos=[];$('wForm').reset();$('fPub').checked=true;renderThumbs();renderCats();$('formTitle').textContent='Novo trabalho';$('saveBtn').textContent='Salvar trabalho';$('cancelEdit').hidden=true;if(!keepMsg)say('saveMsg','')};
+$('cancelEdit').addEventListener('click',()=>resetForm());
+
+/* lista */
+const renderList=()=>{$('importBox').hidden=works.length>0;
+  $('listHint').textContent=works.length?`${works.length} trabalhos. Os números mostram quantas vezes abriram as fotos e clicaram no WhatsApp.`:'';
+  $('list').innerHTML=works.map((w,i)=>`<div class="item"><img src="${esc(w.fotos[0]?pubUrl(w.fotos[0].caminho):'')}" alt=""><div><b>${esc(w.titulo)}</b>${w.publicado?'':' <span class="hint">(escondido)</span>'}<small>${esc(catLabel(w.categoria_id))} · ${w.fotos.length} foto(s) · ${w.vis} aberturas · ${w.zap} WhatsApp</small></div><div class="acts"><button class="btn ghost small" data-up="${i}" type="button" aria-label="Subir">↑</button><button class="btn ghost small" data-dn="${i}" type="button" aria-label="Descer">↓</button><button class="btn small" data-ed="${w.id}" type="button">Editar</button><button class="btn ghost small" data-rm="${w.id}" type="button">Apagar</button></div></div>`).join('')};
+$('list').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.ed){const w=works.find(x=>x.id===+b.dataset.ed);editId=w.id;$('fTitulo').value=w.titulo;$('fDesc').value=w.descricao;$('fPub').checked=w.publicado;renderCats();
+    photos=w.fotos.map(f=>({id:f.id,caminho:f.caminho,url:pubUrl(f.caminho),tipo:f.tipo}));removedPhotos=[];renderThumbs();
+    $('formTitle').textContent='Editar trabalho';$('saveBtn').textContent='Salvar alterações';$('cancelEdit').hidden=false;say('saveMsg','');goTab('novo');window.scrollTo(0,0)}
+  if(b.dataset.rm){const w=works.find(x=>x.id===+b.dataset.rm);askConfirm(b.closest('.item'),`Apagar "${w.titulo}" e as fotos dele?`,async()=>{
+    const paths=w.fotos.map(f=>f.caminho).filter(c=>!c.startsWith('img/'));if(paths.length)await sb.storage.from('fotos').remove(paths);
+    await sb.from('trabalhos').delete().eq('id',w.id);loadAll()})}
+  const mv=b.dataset.up??b.dataset.dn;if(mv!==undefined){const i=+mv,j=b.dataset.up!==undefined?i-1:i+1;if(j<0||j>=works.length)return;
+    [works[i],works[j]]=[works[j],works[i]];renderList();await Promise.all(works.map((w,k)=>sb.from('trabalhos').update({ordem:k}).eq('id',w.id)))}});
+
+/* importar o que já está no site */
+$('importBtn').addEventListener('click',async()=>{$('importBtn').disabled=true;try{
+  const d=await (await fetch('data/trabalhos.json')).json();
+  const findCat=(cat,sub)=>{const t=cats.find(c=>!c.pai_id&&c.nome===cat);if(!t)return null;if(!sub||sub===cat)return t.id;const s=cats.find(c=>c.pai_id===t.id&&c.nome===sub);return s?s.id:t.id};
+  for(let i=0;i<d.trabalhos.length;i++){const w=d.trabalhos[i];say('importMsg',`Importando ${i+1} de ${d.trabalhos.length}…`);
+    const{data,error}=await sb.from('trabalhos').insert({titulo:w.titulo,descricao:w.descricao,categoria_id:findCat(w.categoria,w.sub),ordem:i}).select('id').single();if(error)throw error;
+    const{error:fe}=await sb.from('fotos').insert(w.fotos.map((f,k)=>({trabalho_id:data.id,caminho:f.url,tipo:f.tipo,ordem:k})));if(fe)throw fe}
+  say('importMsg','Pronto! Os trabalhos agora vêm do banco.');await loadAll()}catch(err){say('importMsg','Erro: '+(err.message||err),true)}$('importBtn').disabled=false});
+
+sb.auth.onAuthStateChange(()=>{});show();
+}
+}
+</script>
+</body>
+</html>
